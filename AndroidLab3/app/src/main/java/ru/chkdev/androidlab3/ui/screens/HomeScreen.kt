@@ -1,0 +1,45 @@
+package com.example.techstore.ui.screens
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.techstore.data.ProductCatalog
+import com.example.techstore.ui.components.ProductCard
+
+@Composable
+fun HomeScreen(
+    onOpenProduct: (Int) -> Unit,
+    onOpenFavorites: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "Магазин техники",
+            fontSize = 24.sp
+        )
+
+        Text("Каталог товаров")
+
+        for (product in ProductCatalog.products) {
+            ProductCard(
+                product = product,
+                onClick = {
+                    onOpenProduct(product.id)
+                }
+            )
+        }
+
+        Button(onClick = onOpenFavorites) {
+            Text("Избранное")
+        }
+    }
+}
